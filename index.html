@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MicroSCZ</title>
+<meta name="description" content="¿Qué micro me lleva? Las líneas de micro de Santa Cruz de la Sierra en un mapa, con buscador de viaje.">
+<meta name="theme-color" content="#07070d">
+<link rel="icon" href="icono.svg">
+<link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<aside id="panel">
+  <header>
+    <img src="icono.svg" alt="" width="40" height="40">
+    <div><h1>MICRO<span>SCZ</span></h1><p>¿Qué micro me lleva?</p></div>
+  </header>
+  <section class="viaje">
+    <h2>CÓMO LLEGO</h2>
+    <button id="pA" class="punto a"><b>A</b> <span>Toca el mapa: desde dónde</span></button>
+    <button id="pB" class="punto b"><b>B</b> <span>Toca el mapa: hasta dónde</span></button>
+    <div class="fila"><label>Camino hasta <select id="cam"><option value="300">300 m</option><option value="500" selected>500 m</option><option value="800">800 m</option></select></label><button id="limpiar">LIMPIAR</button></div>
+    <div id="resultados"></div>
+  </section>
+  <section class="lineas">
+    <h2>LÍNEAS <input id="buscar" type="search" placeholder="número o nombre" aria-label="Buscar línea"></h2>
+    <div id="lista"></div>
+  </section>
+  <footer>Recorridos de <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> (ODbL). Pueden faltar líneas o estar desactualizadas: <a href="https://www.openstreetmap.org/">mejóralas en OSM</a>. · <a href="https://github.com/NeckHurtttt/MicroSCZ">código</a></footer>
+</aside>
+<main id="mapa"></main>
+<button id="verPanel" aria-label="Mostrar panel">☰</button>
+<script src="vendor/leaflet/leaflet.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

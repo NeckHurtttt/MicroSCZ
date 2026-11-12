@@ -1,0 +1,21 @@
+name: actualizar rutas
+on:
+  schedule:
+    - cron: '30 6 * * 1'   # cada lunes
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  rutas:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install osmium
+      - run: curl -sLo bolivia.osm.pbf https://download.geofabrik.de/south-america/bolivia-latest.osm.pbf
+      - run: python scripts/extraer.py bolivia.osm.pbf datos/rutas.json
+      - run: |
+          git config user.name "microscz-bot"
+          git config user.email "microscz-bot@users.noreply.github.com"
+          git add datos/rutas.json
+          git diff --cached --quiet || git commit -m "rutas: OSM $(date -u +%F)"
+          git push
